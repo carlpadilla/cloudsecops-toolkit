@@ -1,0 +1,120 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="description" content="Free Azure security checklist tool, hardening guidance, and practical CloudSecOps pre-flights for cloud admins." />
+    <title>CloudSecOps Toolkit | Azure Security Checklist</title>
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+  </head>
+  <body>
+    <header class="site-header">
+      <a class="brand" href="#top">CloudSecOps Toolkit</a>
+      <nav aria-label="Primary navigation">
+        <a href="#tool">Azure Checklist</a>
+        <a href="#guides">Guides</a>
+        <a href="#privacy">Privacy</a>
+      </nav>
+    </header>
+
+    <main id="top">
+      <section class="hero section">
+        <div class="eyebrow">Azure hardening without ceremony</div>
+        <h1>Practical cloud security checklists for admins who have real work to do.</h1>
+        <p class="hero-copy">
+          Run an Azure security pre-flight, get a weighted score, and export a remediation report you can turn into actual work — not another decorative dashboard.
+        </p>
+        <div class="button-row">
+          <a class="button primary" href="#tool">Run the Azure checklist</a>
+          <a class="button secondary" href="#guides">Browse hardening guides</a>
+        </div>
+      </section>
+
+      <section class="section grid-3">
+        <article class="card">
+          <h2>Weighted risk scoring</h2>
+          <p>Critical controls like MFA, public RDP, and storage exposure carry more weight than nice-to-have hygiene.</p>
+        </article>
+        <article class="card">
+          <h2>Remediation-first output</h2>
+          <p>Each missing control includes risk context, remediation guidance, and validation steps.</p>
+        </article>
+        <article class="card">
+          <h2>No login required</h2>
+          <p>The MVP runs in the browser. No Azure credentials, no tenant exports, and no vault items casually tossed into the street.</p>
+        </article>
+      </section>
+
+      <section class="section tool-hero" id="tool">
+        <p class="eyebrow">Interactive MVP tool</p>
+        <h1>Azure Security Checklist Tool</h1>
+        <p>Select the controls you already have in place. The tool calculates a weighted score, highlights missing controls, and generates a Markdown remediation report.</p>
+      </section>
+
+      <section class="section tool-layout" id="checklist-app">
+        <div class="checklist-panel" id="checklist-panel"></div>
+        <aside class="results-panel" aria-live="polite">
+          <div class="score-card">
+            <span class="score-label">Overall score</span>
+            <strong id="score-value">0</strong>
+            <span id="risk-level" class="risk critical">Critical risk</span>
+          </div>
+          <div>
+            <h2>Category progress</h2>
+            <div id="category-scores" class="mini-scores"></div>
+          </div>
+          <div>
+            <h2>Top findings</h2>
+            <ol id="top-findings" class="findings"></ol>
+          </div>
+          <div class="button-row vertical">
+            <button class="button primary" id="copy-report" type="button">Copy Markdown report</button>
+            <button class="button secondary" id="clear-checklist" type="button">Clear selections</button>
+          </div>
+          <textarea id="markdown-report" class="report-box" readonly aria-label="Markdown report"></textarea>
+        </aside>
+      </section>
+
+      <section class="section" id="guides">
+        <div class="section-heading">
+          <p class="eyebrow">Hardening guides</p>
+          <h2>First content cluster</h2>
+        </div>
+        <div class="feature-list">
+          <article class="feature">
+            <span>01</span>
+            <div>
+              <h3>Azure VM Hardening Checklist</h3>
+              <p>Do not expose RDP/SSH directly, use Bastion/VPN/JIT, patch aggressively, monitor logs, and prove backups restore.</p>
+            </div>
+          </article>
+          <article class="feature">
+            <span>02</span>
+            <div>
+              <h3>Azure Storage Security Checklist</h3>
+              <p>Disable public blob access, require secure transfer, review SAS tokens, prefer managed identities, and enable diagnostics.</p>
+            </div>
+          </article>
+          <article class="feature">
+            <span>03</span>
+            <div>
+              <h3>Conditional Access Starter Guide</h3>
+              <p>Start with MFA for admins, staged MFA for users, legacy auth blocking, and carefully monitored emergency access accounts.</p>
+            </div>
+          </article>
+        </div>
+      </section>
+
+      <section class="section prose" id="privacy">
+        <p class="eyebrow">Privacy posture</p>
+        <h2>Browser-only MVP</h2>
+        <p>This version does not require login, does not ask for Azure credentials, and does not upload tenant data. If analytics or ads are added later, disclosure gets updated before launch. We are building a protocol, not a liability.</p>
+      </section>
+    </main>
+
+    <footer class="site-footer">
+      <p>Built for practical cloud security pre-flights. Not affiliated with Microsoft.</p>
+    </footer>
+    <script type="module" src="/src/main.ts"></script>
+  </body>
+</html>
